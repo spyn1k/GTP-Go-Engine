@@ -16,13 +16,42 @@ int main()
 		//ignore empty inputs
 		if (strlen(buffer) == 0) continue;
 
+		
+		//identity command
+		if (strcmp(buffer, "name") == 0)
+		{
+			printf("= 0(!n)\n\n");
+		}
+
+		//version command
+			else if (strcmp(buffer, "version") == 0)
+			{
+				printf("= 1.0\n\n");
+			}
+
+			else if (strstr(buffer, "boardsize"))
+			{
+				printf("= \n\n");
+			}
+			
+			else if (strstr(buffer, "clear_board"))
+			{
+				printf("= \n\n");
+			}
+
+			else if (strstr(buffer, "showboard"))
+			{
+				printf("= \n\n");
+			}
+
+		//quit command
 		if (strncmp(buffer, "quit", 4) == 0)
 		{
 			printf("= \n\n"); //required format
 			break;
 		}
 
-		//tell ref unknown command
+		//unknown command
 		printf("? unknown command\n\n");
 	}
 
