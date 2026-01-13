@@ -36,6 +36,7 @@ int main()
 			
 			else if (strstr(buffer, "clear_board"))
 			{
+				clear_board(); //clear memory
 				printf("= \n\n");
 			}
 
