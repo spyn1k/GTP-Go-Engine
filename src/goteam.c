@@ -42,7 +42,7 @@ int main()
 
 			else if (strstr(buffer, "showboard"))
 			{
-				printf("= \n\n");
+				print_board();
 			}
 
 		//quit command

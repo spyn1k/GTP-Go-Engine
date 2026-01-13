@@ -16,5 +16,6 @@ extern int board[N][N];
 //function prototypes
 void clear_board();
 int is_on_board(int r, int c);
+void print_board();
 
 #endif
