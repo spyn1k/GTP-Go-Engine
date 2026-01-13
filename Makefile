@@ -19,3 +19,18 @@ all: $(TARGET)
 
 ## You can change everything below to make your target compile,
 ## link, clean or do anything else you'd like.
+
+#grab all source files from src
+SERCS = $(wildcard src/*.c)
+OBJS = $(SRCS:.c=.o)
+
+#link the executable
+$(TARGET): $(OBJS)
+	$(CC) $(LDFLAGS) -o $@ $^
+
+#compile rule
+src/%.o: src/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(TARGET) src/*.o
