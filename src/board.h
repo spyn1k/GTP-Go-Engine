@@ -18,4 +18,7 @@ void clear_board();
 int is_on_board(int r, int c);
 void print_board();
 
+int parse_coord(const char *coord, int *r, int *c);
+void coord_to_str(int r, int c, char *buffer);
+
 #endif
