@@ -83,7 +83,7 @@ int parse_coord(const char *coord, int *r, int *c)
 
 	//handle col (letter)
 	char letter = toupper(coord[0]);
-	if (letter < 'A' || letter > 'T' || letter == 'T') return 0;
+	if (letter < 'A' || letter > 'T') return 0;
 
 	//adjust for missing 'I'
 	int col = letter - 'A';
