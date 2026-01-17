@@ -1,12 +1,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "board.h"
 
 #define BUFFER_SIZE 256
 
 int main()
 {
+
+	//seed random number gen
+	srand(time(NULL));
+
 	char buffer[BUFFER_SIZE];
 
 	char *command;
@@ -121,6 +126,42 @@ int main()
 							printf("? invalid syntax\n\n");
 						}
 					}
+			}
+
+			else if (strcmp(command, "genmove") == 0)
+			{
+				if (arg1 == NULL)
+				{
+					printf("? invalid syntax\n\n");
+					continue;
+				}
+
+				int color = EMPTY;
+				if (arg1[0] == 'b' || arg1[0] == 'B') color = BLACK;
+				else if (arg1[0] == 'w' || arg1[0] == 'W') color = WHITE;
+
+				if (color != EMPTY)
+				{
+					int r, c;
+					
+					//try to gen a move
+					if (gen_move(color, &r, &c))
+					{
+						//convert coords back to string
+						char coord_str[10];
+						coord_to_str(r, c, coord_str);
+						printf(" = %s\n\n", coord_str);
+					}
+					else
+					{
+						//if no move found then pass
+						printf("= pass\n\n");
+					}
+				}
+				else
+				{
+					printf("? invalid color\n\n");
+				}
 			}
 		//quit command
 		else if (strcmp(command, "quit") == 0)

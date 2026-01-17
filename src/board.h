@@ -22,5 +22,6 @@ int parse_coord(const char *coord, int *r, int *c);
 void coord_to_str(int r, int c, char *buffer);
 
 int play_move(int color, int r, int c);
+int gen_move(int color, int *r, int *c); //choose random move (1 if found 0 if not)
 
 #endif

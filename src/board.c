@@ -244,6 +244,30 @@ int play_move(int color, int r, int c)
 	return 1;
 }
 
+//try to gen a random move
+int gen_move(int color, int *r, int *c)
+{
+	int try_count;
+
+	//try 100 times to find a rand spot
+	for(try_count =0; try_count < 100; try_count++)
+	{
+		int rr = rand() % N;
+		int cc = rand() % N;
+
+		//try to play there
+		//occupied or suicide
+		if (play_move(color, rr, cc))
+		{
+			*r = rr;
+			*c = cc;
+			return 1; //success
+		}
+	}
+	//if we cant find a move then pass
+	return 0;
+}
+
 
 
 
