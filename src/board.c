@@ -222,7 +222,7 @@ int play_move(int color, int r, int c)
 	for (int i = 0; i < 4; i++)
 	{
 		int nr = neightbors[i][0];
-		int nc = neightbors[i][0];
+		int nc = neightbors[i][1];
 
 		//check if neighbor is enemy
 		if (is_on_board(nr, nc) && board[nr][nc] == opponent)

@@ -157,7 +157,7 @@ int main()
 						//convert coords back to string
 						char coord_str[10];
 						coord_to_str(r, c, coord_str);
-						printf(" = %s\n\n", coord_str);
+						printf("= %s\n\n", coord_str);
 					}
 					else
 					{
