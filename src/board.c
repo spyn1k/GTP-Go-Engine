@@ -5,6 +5,7 @@
 
 //actual memory alloc for board
 int board[N][N];
+int visited[N][N];
 
 //make board empty
 void clear_board()
@@ -136,7 +137,61 @@ void coord_to_str(int r, int c, char *buffer)
 		buffer[3] = '\0'; //end string
 	}
 }
+
+/*CAPTURE LOGIC*/
+
+//count liberties
+int has_liberties(int r, int c, int color)
+{
+	if (!is_on_board(r, c)) return 0;
+
+	if (board[r][c] == EMPTY) return 1;//we found empty spot
 	
+	if(board[r][c] != color) return 0; //if this is an opponent stone it blocks us
+
+	if (visited[r][c]) return 0; //if already visited ignore
+	
+	visited[r][c] = 1;
+
+	//check all 4 directions recursivly
+	if (has_liberties(r + 1, c, color)) return 1;
+	if (has_liberties(r - 1, c, color)) return 1;
+	if (has_liberties(r, c + 1, color)) return 1;
+	if (has_liberties(r, c - 1, color)) return 1;
+
+	return 0;
+}
+
+//remove a captured group
+void remove_group(int r, int c, int color)
+{
+	if (!is_on_board(r, c)) return;
+	if (board[r][c] != color) return;
+
+	board[r][c] = EMPTY; //remove stone
+	
+	//remove and its neightbors
+	remove_group(r + 1, c, color);
+	remove_group(r - 1, c, color);
+	remove_group(r, c + 1, color);
+	remove_group(r, c - 1, color);
+}
+
+//helper to reset visited array
+void clear_visited()
+{
+	int i, j;
+
+	for (i = 0; i < N; i++)
+	{
+		for (j = 0; j < N; j++)
+		{
+			visited[i][j] = 0;
+		}
+	}
+}
+
+
 //place stone on board
 int play_move(int color, int r, int c)
 {
@@ -149,7 +204,42 @@ int play_move(int color, int r, int c)
 	//place stone
 	board[r][c] = color;
 
-	/*capture logic here */
+	int opponent = (color == BLACK) ? WHITE : BLACK;
+
+	//check neightbors
+	int neightbors[4][2] = { {r + 1, c},  //down
+				 {r - 1, c},  //up
+				 {r, c + 1},  //right
+				 {r, c - 1} }; //left
+	
+	for (int i = 0; i < 4; i++)
+	{
+		int nr = neightbors[i][0];
+		int nc = neightbors[i][0];
+
+		//check if neighbor is enemy
+		if (is_on_board(nr, nc) && board[nr][nc] == opponent)
+		{
+			clear_visited(); //reset visited array before checking
+
+			if (!has_liberties(nr, nc, opponent)) //if enemy group has no spaces left kill it
+			{
+				remove_group(nr, nc, opponent);
+			}
+		}
+	}
+
+	//Kamikaze check (illegal move if i kill myself
+	//reset visited again
+	clear_visited();
+
+	//if new stones has no liberties then it is suicide
+	if (!has_liberties(r, c, color))
+	{
+		board[r][c] = EMPTY; //undo the move
+		return 0;
+	}
+
 
 	return 1;
 }
