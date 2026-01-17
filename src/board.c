@@ -1,3 +1,10 @@
+/*
+ * File: board.c
+ * Implementation of board logic
+ * The program handles stone placement, coordinate conversion,
+ * capturing logic (liberties) and move generation
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "board.h"

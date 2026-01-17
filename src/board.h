@@ -1,3 +1,9 @@
+/*
+ * File board.h
+ * It is the header file containing board constants, 
+ * function prototypes, and game definitions
+ */
+
 #ifndef BOARD_H
 #define BOARD_H
 

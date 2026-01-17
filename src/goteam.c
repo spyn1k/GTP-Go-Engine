@@ -1,3 +1,10 @@
+/*
+ * File: goteam.c
+ * Author: ΣΠΥΡΙΔΩΝ ΝΙΚΟΛΑΚΟΠΟΥΛΟΣ
+ * This is the main file where the program starts
+ * Handles GTP (Go Text Protocol) commands and input parsing
+ */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
