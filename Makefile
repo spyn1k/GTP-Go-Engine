@@ -21,7 +21,7 @@ all: $(TARGET)
 ## link, clean or do anything else you'd like.
 
 #grab all source files from src
-SERCS = $(wildcard src/*.c)
+SRCS = $(wildcard src/*.c)
 OBJS = $(SRCS:.c=.o)
 
 #link the executable
