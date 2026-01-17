@@ -21,4 +21,6 @@ void print_board();
 int parse_coord(const char *coord, int *r, int *c);
 void coord_to_str(int r, int c, char *buffer);
 
+int play_move(int color, int r, int c);
+
 #endif

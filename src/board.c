@@ -137,6 +137,22 @@ void coord_to_str(int r, int c, char *buffer)
 	}
 }
 	
+//place stone on board
+int play_move(int color, int r, int c)
+{
+	//safety check
+	if (!is_on_board(r,c)) return 0;
+
+	//cant play on top of another stone
+	if (board[r][c] != EMPTY) return 0;
+
+	//place stone
+	board[r][c] = color;
+
+	/*capture logic here */
+
+	return 1;
+}
 
 
 
