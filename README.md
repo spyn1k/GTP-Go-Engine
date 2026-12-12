@@ -65,10 +65,6 @@ After evaluating board-rule requirements, **Recursive Flood-Fill** was chosen as
 * **Simplicity:** Compared to iterative approaches requiring manual stack management, a recursive `has_liberties` function is concise, readable, and easy to verify.
 * **Suicide-Move Safety:** The same traversal logic validates moves before committing them, preventing illegal self-capture (suicide) moves.
 
-**Suicide Safety Example:**
-
-<img width="505" height="860" alt="Suicide safety example" src="https://github.com/user-attachments/assets/9e2d07cb-fb57-4897-96f6-d0ae1908f760" />
-
 ---
 
 ## Implementation Details
@@ -88,11 +84,6 @@ has_liberties(r, c) = is_empty(r, c) OR (is_same_color(r, c) AND has_liberties(n
 
 A `visited` array tracks already-inspected intersections during each recursive search to prevent infinite loops.
 
-**Capture Logic Visualization:**
-
-<img width="505" height="860" alt="Capture logic visualization 1" src="https://github.com/user-attachments/assets/d6c45d06-a5cd-4a65-8d24-db13dad1c787" />
-<img width="430" height="1000" alt="Capture logic visualization 2" src="https://github.com/user-attachments/assets/ae38ad28-b024-4c0c-ace3-c7368f3f710e" />
-
 ### 3. Legal Move Generation
 `gen_move` uses a randomized search with full rule validation:
 1. Pick a random coordinate `(r, c)`.
@@ -100,6 +91,12 @@ A `visited` array tracks already-inspected intersections during each recursive s
 3. Return the coordinate if valid; otherwise retry.
 
 ---
+
+## Visual Examples
+
+| Suicide-Move Safety | Capture Logic (1) | Capture Logic (2) |
+| :---: | :---: | :---: |
+| <img height="360" alt="Suicide safety example" src="https://github.com/user-attachments/assets/9e2d07cb-fb57-4897-96f6-d0ae1908f760" /> | <img height="360" alt="Capture logic visualization 1" src="https://github.com/user-attachments/assets/d6c45d06-a5cd-4a65-8d24-db13dad1c787" /> | <img height="360" alt="Capture logic visualization 2" src="https://github.com/user-attachments/assets/ae38ad28-b024-4c0c-ace3-c7368f3f710e" /> |
 
 ## References
 
